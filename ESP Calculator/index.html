@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ESP Calculator</h1>
+        <div class="input-section">
+            <label>COGS ($): <input type="text" id="cogs" placeholder="Enter COGS (e.g., $1,000.00)"></label>
+            <label>Rate ($ per unit): <input type="text" id="rate" placeholder="Enter Rate"></label>
+            <label>Term (e.g., months): <input type="text" id="term" placeholder="Enter Term"></label>
+            <label>Mono Monthly Volume: <input type="text" id="monoMonthlyVolume" placeholder="Enter Mono Monthly Volume"></label>
+            <label>Colour Monthly Volume: <input type="text" id="colourMonthlyVolume" placeholder="Enter Colour Monthly Volume"></label>
+            <label>Mono Service (cents): <input type="text" id="monoService" placeholder="Enter Mono Service (cents)"></label>
+            <label>Colour Service (cents): <input type="text" id="colourService" placeholder="Enter Colour Service (cents)"></label>
+            <label>Colour Allocation (%): <input type="text" id="colourAllocation" placeholder="Enter Colour Allocation (0-100)"></label>
+            <button onclick="calculateClicks()">Calculate Clicks</button>
+            <button class="reset-btn" onclick="resetForm()">Reset</button>
+        </div>
+        <div class="result-section">
+            <h2>Results</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th class="value-header">Value ($)</th>
+                        <th class="value-header">Value (cents)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="metric-rent">Rent</td>
+                        <td id="rent">$0.00</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td class="metric-esp">ESP Click</td>
+                        <td id="espClick">0</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Mono ESP Click Cost</td>
+                        <td id="monoEspClickCost">0</td>
+                        <td id="monoEspClickCostCents">0</td>
+                    </tr>
+                    <tr>
+                        <td>Colour ESP Click Cost</td>
+                        <td id="colourEspClickCost">0</td>
+                        <td id="colourEspClickCostCents">0</td>
+                    </tr>
+                    <tr>
+                        <td>Total Monthly Cost</td>
+                        <td id="totalMonthlyCost">$0.00</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div id="espIndicator" class="esp-indicator"></div>
+            <div id="espExplanation" class="esp-explanation"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
